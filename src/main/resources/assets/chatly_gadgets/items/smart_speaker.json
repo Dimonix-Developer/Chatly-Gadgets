@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "chatly_gadgets:block/smart_speaker"
+  }
+}
