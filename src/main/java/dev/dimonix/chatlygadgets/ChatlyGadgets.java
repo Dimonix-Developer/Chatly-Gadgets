@@ -11,6 +11,7 @@ public final class ChatlyGadgets implements ModInitializer {
     @Override
     public void onInitialize() {
         GadgetRegistry.register();
-        LOGGER.info("Chatly Gadgets initialized!");
+        GadgetInteractions.register();
+        LOGGER.info("Chatly Gadgets initialized with interactive devices!");
     }
 }
