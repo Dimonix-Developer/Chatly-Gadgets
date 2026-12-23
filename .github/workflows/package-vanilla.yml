@@ -14,19 +14,30 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Package datapack
+      - name: Build combined bundle
         run: |
-          cd datapack
-          zip -qr ../Chatly-Gadgets-Datapack-1.21.11.zip .
-      - name: Package resource pack
-        run: |
-          cd resourcepack
-          zip -qr ../Chatly-Gadgets-Resourcepack-1.21.11.zip .
+          mkdir -p Chatly-Gadgets-Bundle/datapack Chatly-Gadgets-Bundle/resourcepack
+          cp -a datapack/. Chatly-Gadgets-Bundle/datapack/
+          cp -a resourcepack/. Chatly-Gadgets-Bundle/resourcepack/
+          cat > Chatly-Gadgets-Bundle/INSTALL.txt <<'EOF'
+          Chatly Gadgets — Minecraft Java 1.21.11
+
+          This archive contains both packs in one download:
+          - datapack/      install on the server
+          - resourcepack/  install on each player's client, or publish as the server resource pack
+
+          A datapack cannot load a resource pack by itself. They are bundled together here for convenience.
+
+          Aternos:
+          1. Upload the contents of datapack/ as a datapack to the world.
+          2. Install resourcepack/ on your Minecraft client (Options > Resource Packs).
+          3. Run /reload in the world.
+          EOF
+          cd Chatly-Gadgets-Bundle
+          zip -qr ../Chatly-Gadgets-Complete-1.21.11.zip .
       - uses: actions/upload-artifact@v4
         with:
-          name: Chatly-Gadgets-Vanilla-1.21.11
-          path: |
-            Chatly-Gadgets-Datapack-1.21.11.zip
-            Chatly-Gadgets-Resourcepack-1.21.11.zip
+          name: Chatly-Gadgets-Complete-1.21.11
+          path: Chatly-Gadgets-Complete-1.21.11.zip
           if-no-files-found: error
           retention-days: 30
