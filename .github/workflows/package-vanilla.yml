@@ -1,0 +1,32 @@
+name: Package Vanilla Packs
+
+on:
+  push:
+    paths:
+      - "datapack/**"
+      - "resourcepack/**"
+      - "README.md"
+      - ".github/workflows/package-vanilla.yml"
+  workflow_dispatch:
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Package datapack
+        run: |
+          cd datapack
+          zip -qr ../Chatly-Gadgets-Datapack-1.21.11.zip .
+      - name: Package resource pack
+        run: |
+          cd resourcepack
+          zip -qr ../Chatly-Gadgets-Resourcepack-1.21.11.zip .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Chatly-Gadgets-Vanilla-1.21.11
+          path: |
+            Chatly-Gadgets-Datapack-1.21.11.zip
+            Chatly-Gadgets-Resourcepack-1.21.11.zip
+          if-no-files-found: error
+          retention-days: 30
