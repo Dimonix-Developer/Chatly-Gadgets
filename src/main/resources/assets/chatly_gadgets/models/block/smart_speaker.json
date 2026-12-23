@@ -1,6 +1,7 @@
 {
-  "parent": "minecraft:block/cube_all",
-  "textures": {
-    "all": "minecraft:block/note_block"
-  }
+  "textures": {"body":"minecraft:block/gray_concrete","front":"minecraft:block/note_block","top":"minecraft:block/black_concrete","particle":"minecraft:block/gray_concrete"},
+  "elements": [
+    {"from":[2,0,2],"to":[14,14,14],"faces":{"north":{"texture":"#front"},"south":{"texture":"#body"},"east":{"texture":"#body"},"west":{"texture":"#body"},"up":{"texture":"#top"},"down":{"texture":"#body"}}},
+    {"from":[5,14,5],"to":[11,15,11],"faces":{"north":{"texture":"#top"},"south":{"texture":"#top"},"east":{"texture":"#top"},"west":{"texture":"#top"},"up":{"texture":"#top"},"down":{"texture":"#top"}}}
+  ]
 }
