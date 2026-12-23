@@ -1,0 +1,9 @@
+{
+  "itemGroup.chatly_gadgets": "Chatly Gadgets",
+  "block.chatly_gadgets.smart_speaker": "Smart Speaker",
+  "block.chatly_gadgets.smartphone": "Smartphone",
+  "block.chatly_gadgets.desktop_pc": "Desktop Computer",
+  "block.chatly_gadgets.smart_tv": "Smart TV",
+  "block.chatly_gadgets.security_camera": "Security Camera",
+  "block.chatly_gadgets.smart_lamp": "Smart Lamp"
+}
