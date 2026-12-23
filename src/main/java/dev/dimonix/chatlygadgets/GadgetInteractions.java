@@ -36,9 +36,9 @@ public final class GadgetInteractions {
                 return null;
             }
 
-            if (!level.isClientSide) {
+            if (!level.isClientSide()) {
                 player.displayClientMessage(Component.translatable(messageKey), true);
-                level.playSound(null, pos, SoundEvents.NOTE_BLOCK_PLING, SoundSource.BLOCKS, 0.65F, pitch);
+                level.playSound(null, pos, SoundEvents.NOTE_BLOCK_PLING.value(), SoundSource.BLOCKS, 0.65F, pitch);
             }
 
             return InteractionResult.SUCCESS;
