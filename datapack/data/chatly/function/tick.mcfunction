@@ -1,3 +1,9 @@
+scoreboard players enable @a chatly_spk
+scoreboard players enable @a chatly_phn
+scoreboard players enable @a chatly_pc
+scoreboard players enable @a chatly_tv
+scoreboard players enable @a chatly_cam
+scoreboard players enable @a chatly_lamp
 execute as @a[scores={chatly_spk=1..}] at @s run function chatly:place/speaker
 execute as @a[scores={chatly_phn=1..}] at @s run function chatly:place/phone
 execute as @a[scores={chatly_pc=1..}] at @s run function chatly:place/pc
