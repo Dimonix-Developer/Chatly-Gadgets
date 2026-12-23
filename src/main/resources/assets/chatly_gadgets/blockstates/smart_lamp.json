@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "chatly_gadgets:block/smart_lamp"
+    }
+  }
+}
