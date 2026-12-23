@@ -1,6 +1,8 @@
 {
-  "parent": "minecraft:block/cube_all",
-  "textures": {
-    "all": "minecraft:block/observer"
-  }
+  "textures": {"case":"minecraft:block/gray_concrete","screen":"minecraft:block/light_blue_concrete","dark":"minecraft:block/black_concrete","particle":"minecraft:block/gray_concrete"},
+  "elements": [
+    {"from":[1,0,2],"to":[7,13,14],"faces":{"north":{"texture":"#case"},"south":{"texture":"#dark"},"east":{"texture":"#case"},"west":{"texture":"#case"},"up":{"texture":"#case"},"down":{"texture":"#case"}}},
+    {"from":[8,7,3],"to":[15,15,4],"faces":{"north":{"texture":"#screen"},"south":{"texture":"#dark"},"east":{"texture":"#case"},"west":{"texture":"#case"},"up":{"texture":"#case"},"down":{"texture":"#case"}}},
+    {"from":[10,2,4],"to":[13,7,5],"faces":{"north":{"texture":"#dark"},"south":{"texture":"#dark"},"east":{"texture":"#dark"},"west":{"texture":"#dark"},"up":{"texture":"#dark"},"down":{"texture":"#dark"}}}
+  ]
 }
