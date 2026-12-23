@@ -1,0 +1,9 @@
+{
+  "itemGroup.chatly_gadgets": "Chatly Gadgets",
+  "block.chatly_gadgets.smart_speaker": "Умная колонка",
+  "block.chatly_gadgets.smartphone": "Смартфон",
+  "block.chatly_gadgets.desktop_pc": "Компьютер",
+  "block.chatly_gadgets.smart_tv": "Умный телевизор",
+  "block.chatly_gadgets.security_camera": "Камера наблюдения",
+  "block.chatly_gadgets.smart_lamp": "Умная лампа"
+}
