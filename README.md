@@ -1,32 +1,28 @@
 # Chatly Gadgets
 
-A Fabric mod adding interactive smart-home gadgets to Minecraft.
+A Fabric mod adding smart-home gadgets to Minecraft.
 
-## Planned gadgets
+## Gadgets
 
-- Smart Speaker — placeable speaker block; planned CHT-1 assistant integration.
-- Smartphone / charging dock.
-- Desktop computer.
-- Smart TV.
-- Security camera.
-- Smart lamp.
+- Smart speaker
+- Smartphone
+- Desktop computer
+- Smart TV
+- Security camera
+- Smart lamp
 
-## Minecraft compatibility
+All six gadget blocks are placed in the separate **Chatly Gadgets** creative tab.
 
-Target range: **Minecraft 1.20.1 through 26.3**.
+## Compatibility
 
-This range cannot safely be delivered as one universal JAR. Minecraft and Fabric APIs change between releases, so Chatly Gadgets will publish separate version-specific JARs and use separate compatibility source sets where required.
+Current target: **Minecraft Java 1.21.11 + Fabric**.
 
-The compatibility matrix will be expanded release-by-release. A version is considered supported only after its dedicated build succeeds; the README and release assets will list tested versions.
-
-## Loader
-
-Fabric. Install the matching Fabric Loader and Fabric API version for the Minecraft version you play.
+This project uses Java 21, Fabric Loader, Fabric API, Fabric Loom 1.14, and Mojang mappings for this Minecraft release. Other Minecraft versions are not claimed as supported by this build.
 
 ## Status
 
-Project bootstrap. The mod implementation and automated version builds are being added next. No playable JAR is published yet.
+The 1.21.11 port and automated build are in progress. A JAR is considered ready only after the GitHub Actions build succeeds.
 
-## Security and assistant connection
+## CHT-1 connection
 
-The planned CHT-1 connection must use a server-side bridge. Never put API keys or private tokens into the mod JAR or a public repository.
+Future assistant integration will use a secure server-side bridge. API keys and private tokens must never be embedded in the public mod JAR or repository.
