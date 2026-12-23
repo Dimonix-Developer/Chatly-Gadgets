@@ -22,7 +22,7 @@ public final class GadgetRegistry {
     public static final Block SECURITY_CAMERA = block("security_camera", "block.dispenser");
     public static final Block SMART_LAMP = block("smart_lamp", "block.redstone_lamp");
 
-    public static final ItemGroup ITEM_GROUP = FabricItemGroup.builder()
+    public static final ItemGroup ITEM_GROUP = FabricItemGroup.builder(id("gadgets"))
             .icon(() -> new ItemStack(SMART_SPEAKER))
             .displayName(Text.translatable("itemGroup.chatly_gadgets"))
             .entries((context, entries) -> {
@@ -47,7 +47,6 @@ public final class GadgetRegistry {
     }
 
     public static void register() {
-        Registry.register(Registries.ITEM_GROUP, id("gadgets"), ITEM_GROUP);
         ChatlyGadgets.LOGGER.info("Registered Chatly Gadgets creative tab and six gadget blocks.");
     }
 }
