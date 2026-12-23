@@ -3,7 +3,7 @@
   "id": "chatly_gadgets",
   "version": "${version}",
   "name": "Chatly Gadgets",
-  "description": "Interactive smart-home gadgets for Minecraft, with planned CHT-1 assistant integration.",
+  "description": "Smart-home gadgets and devices for Minecraft.",
   "authors": ["Dimonix-Developer"],
   "contact": {
     "sources": "https://github.com/Dimonix-Developer/Chatly-Gadgets"
@@ -16,9 +16,9 @@
     ]
   },
   "depends": {
-    "fabricloader": ">=0.15.0",
-    "minecraft": "1.20.1",
-    "java": ">=17",
-    "fabric-api": "*"
+    "fabricloader": ">=0.18.1",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": ">=0.141.1"
   }
 }
