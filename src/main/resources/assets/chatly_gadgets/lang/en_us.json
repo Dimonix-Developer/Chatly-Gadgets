@@ -5,5 +5,11 @@
   "block.chatly_gadgets.desktop_pc": "Desktop Computer",
   "block.chatly_gadgets.smart_tv": "Smart TV",
   "block.chatly_gadgets.security_camera": "Security Camera",
-  "block.chatly_gadgets.smart_lamp": "Smart Lamp"
+  "block.chatly_gadgets.smart_lamp": "Smart Lamp",
+  "chatly_gadgets.device.speaker": "Smart speaker is on and ready for commands.",
+  "chatly_gadgets.device.phone": "Smartphone is on.",
+  "chatly_gadgets.device.pc": "Computer is booted.",
+  "chatly_gadgets.device.tv": "TV is on.",
+  "chatly_gadgets.device.camera": "Security camera is active.",
+  "chatly_gadgets.device.lamp": "Smart lamp is on."
 }
