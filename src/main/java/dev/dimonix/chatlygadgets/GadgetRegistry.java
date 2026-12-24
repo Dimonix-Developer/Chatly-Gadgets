@@ -31,6 +31,7 @@ public final class GadgetRegistry {
             .icon(() -> new ItemStack(SMART_SPEAKER))
             .title(Component.translatable("itemGroup.chatly_gadgets"))
             .displayItems((parameters, entries) -> {
+                if (!ChatlyConfig.areGadgetsEnabled()) return;
                 entries.accept(SMART_SPEAKER);
                 entries.accept(SMARTPHONE);
                 entries.accept(DESKTOP_PC);
