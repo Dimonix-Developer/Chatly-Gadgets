@@ -106,7 +106,8 @@ public final class ChatlyGadgetsPaper extends JavaPlugin implements Listener, Ta
 
         ItemStack held = event.getItem();
         if (held != null && held.getAmount() > 1) held.setAmount(held.getAmount() - 1);
-        else player.getInventory().setItem(event.getHand(), null);
+        else if (event.getHand() == org.bukkit.inventory.EquipmentSlot.OFF_HAND) player.getInventory().setItemInOffHand(null);
+        else player.getInventory().setItemInMainHand(null);
     }
 
     private void placeGadget(Player player, Gadget gadget, Location location) {
@@ -166,7 +167,7 @@ public final class ChatlyGadgetsPaper extends JavaPlugin implements Listener, Ta
                 button(inventory, 10, Material.COMPASS, "§bБраузер", "Встроенный игровой браузер пока не подключён.");
                 button(inventory, 12, Material.CHEST, "§eФайлы", "Файловый раздел компьютера Chatly.");
                 button(inventory, 14, Material.SLIME_BALL, "§aКалькулятор", "Калькулятор: введи выражение в чат через /chatly calc.");
-                button(inventory, 16, Material.ARCADE, "§dИгры", "Игровой раздел компьютера.");
+                button(inventory, 16, Material.JUKEBOX, "§dИгры", "Игровой раздел компьютера.");
             }
             case "tv" -> {
                 int channel = deviceId == null ? 1 : findDevice(deviceId, channelKey, 1);
