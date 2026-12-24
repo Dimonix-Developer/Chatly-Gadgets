@@ -1,48 +1,39 @@
 # Chatly Gadgets — Minecraft Java 1.21.11
 
-This repository publishes **three separate downloads**. Do not mix them:
+## Что скачивать
 
-| Download | What it contains | Where it goes |
+| Файл | Назначение | Установка |
 |---|---|---|
-| **DATAPACK** | Vanilla functions, gadget give/place triggers | Server world → `datapacks` |
-| **RESOURCEPACK** | 3D models and item visuals | Every player's Minecraft → Resource Packs |
-| **FABRIC MOD (JAR)** | Real registered gadget blocks and full-screen device UI | Fabric client; install on server too for shared modded blocks |
+| **Fabric MOD (JAR)** | Добавляет настоящие блоки Chatly и интерфейсы гаджетов | В папку `mods` у каждого игрока и на сервер |
+| **DATAPACK (ZIP)** | Выдаёт настоящие блоки командами | В папку `datapacks` мира сервера |
+| **RESOURCEPACK (ZIP)** | Дополнительные модели предметов/гаджетов для датапак-демо | В меню «Наборы ресурсов» |
 
-## Separate downloads
+## Установка на Fabric-сервер
 
-Open **Actions** and choose the latest successful run:
+1. Установи один и тот же совместимый Fabric-мод Chatly Gadgets на сервер и на каждый клиент.
+2. Положи ZIP **DATAPACK** в папку мира сервера: `datapacks`.
+3. Перезагрузи мир или выполни `/reload`.
+4. Выдай себе блоки командой:
 
-- Artifact `Chatly-Gadgets-DATAPACK-1.21.11` — only the Data Pack ZIP.
-- Artifact `Chatly-Gadgets-RESOURCEPACK-1.21.11` — only the Resource Pack ZIP.
-- Artifact `Chatly-Gadgets-Minecraft-1.21.11` — Fabric mod JAR.
+```mcfunction
+/function chatly:give
+```
 
-The Data Pack and Resource Pack are independent. A Data Pack cannot automatically install or activate a Resource Pack.
+5. Выбери компьютер, смартфон, телевизор, колонку, камеру или лампу в хотбаре и поставь ПКМ на подходящую поверхность. Убрать блок можно обычным способом.
 
-## Aternos / Vanilla installation
+## Что выдаёт датапак
 
-1. Upload only the **DATAPACK** ZIP to the selected world's datapacks.
-2. Restart the world or run `/reload`.
-3. Install and enable the **RESOURCEPACK** ZIP in Minecraft's Resource Packs menu.
-4. Run `/function chatly:give` as an operator.
+- `chatly_gadgets:desktop_pc` — компьютер
+- `chatly_gadgets:smartphone` — смартфон
+- `chatly_gadgets:smart_tv` — телевизор
+- `chatly_gadgets:smart_speaker` — колонка
+- `chatly_gadgets:security_camera` — камера
+- `chatly_gadgets:smart_lamp` — лампа
 
-Commands:
+**Важно:** датапак не создаёт новые блоки. Он выдаёт блоки, зарегистрированные Fabric-модом. Без мода команда `/function chatly:give` не сможет выдать эти предметы. Ресурспак сам по себе также не заменяет мод.
 
-| Gadget | Command |
-|---|---|
-| Smart speaker | `/trigger chatly_spk set 1` |
-| Smartphone | `/trigger chatly_phn set 1` |
-| Desktop PC | `/trigger chatly_pc set 1` |
-| Smart TV | `/trigger chatly_tv set 1` |
-| Security camera | `/trigger chatly_cam set 1` |
-| Smart lamp | `/trigger chatly_lamp set 1` |
-| Remove all placed gadget displays | `/function chatly:remove_all` |
+## Сборка
 
-Vanilla Data Pack gadgets are display-entity prototypes. They are not real block IDs and do not provide the Fabric mod's native GUI or arbitrary right-click-in-air handling.
+Открой вкладку **Actions** репозитория и скачай ZIP-артефакт из последнего успешного запуска workflow **Package separate Minecraft packs**. JAR мода собирается workflow **Build Chatly Gadgets**.
 
-## Fabric mod
-
-The Fabric JAR adds actual registered gadget blocks and a full-screen interface. With the mod installed, right-click the smartphone in the air or against a block to open its interface. Press **Esc** to close it. Right-click a placed gadget block to open that device's interface.
-
-Minecraft: Java 1.21.11 · Java 21 · Fabric Loader and Fabric API required.
-
-Some app pages are still interface prototypes; a visible menu does not imply that an internet browser, Chatly messaging service, games, or real camera hardware is connected.
+Minecraft Java 1.21.11 · Java 21 · Fabric Loader и Fabric API.
