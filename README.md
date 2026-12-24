@@ -1,19 +1,31 @@
-# Chatly Gadgets — Vanilla Edition (Minecraft Java 1.21.11)
+# Chatly Gadgets — Minecraft Java 1.21.11
 
-This repository contains two separate packs:
+This repository publishes **three separate downloads**. Do not mix them:
 
-- `datapack/` — server-side functions and gadget placement triggers. No mod loader or JAR required.
-- `resourcepack/` — client-side 3D item models. Every player who wants to see the custom models must enable this pack.
+| Download | What it contains | Where it goes |
+|---|---|---|
+| **DATAPACK** | Vanilla functions, gadget give/place triggers | Server world → `datapacks` |
+| **RESOURCEPACK** | 3D models and item visuals | Every player's Minecraft → Resource Packs |
+| **FABRIC MOD (JAR)** | Real registered gadget blocks and full-screen device UI | Fabric client; install on server too for shared modded blocks |
 
-## Install on Aternos
+## Separate downloads
 
-1. Download the **Chatly-Gadgets-Vanilla-1.21.11.zip** artifact from the latest successful `Package Vanilla Packs` workflow.
-2. Upload the datapack ZIP to the world's `datapacks` folder using the supported Aternos world/datapack upload flow.
-3. Restart the world or run `/reload`.
-4. Install the resource-pack ZIP in the Minecraft Java client's resource packs and enable it.
-5. As an operator, run `/function chatly:give`.
+Open **Actions** and choose the latest successful run:
 
-## Commands
+- Artifact `Chatly-Gadgets-DATAPACK-1.21.11` — only the Data Pack ZIP.
+- Artifact `Chatly-Gadgets-RESOURCEPACK-1.21.11` — only the Resource Pack ZIP.
+- Artifact `Chatly-Gadgets-Minecraft-1.21.11` — Fabric mod JAR.
+
+The Data Pack and Resource Pack are independent. A Data Pack cannot automatically install or activate a Resource Pack.
+
+## Aternos / Vanilla installation
+
+1. Upload only the **DATAPACK** ZIP to the selected world's datapacks.
+2. Restart the world or run `/reload`.
+3. Install and enable the **RESOURCEPACK** ZIP in Minecraft's Resource Packs menu.
+4. Run `/function chatly:give` as an operator.
+
+Commands:
 
 | Gadget | Command |
 |---|---|
@@ -25,8 +37,12 @@ This repository contains two separate packs:
 | Smart lamp | `/trigger chatly_lamp set 1` |
 | Remove all placed gadget displays | `/function chatly:remove_all` |
 
-Placement commands create a 3D `item_display` one block above the player. These are visual prototypes: they do not yet have solid block collision, redstone behavior, or right-click menus. The datapack does not add actual new block IDs to Vanilla Minecraft.
+Vanilla Data Pack gadgets are display-entity prototypes. They are not real block IDs and do not provide the Fabric mod's native GUI or arbitrary right-click-in-air handling.
 
-## Build
+## Fabric mod
 
-GitHub Actions packages the datapack and resource pack into separate ZIP files whenever files change.
+The Fabric JAR adds actual registered gadget blocks and a full-screen interface. With the mod installed, right-click the smartphone in the air or against a block to open its interface. Press **Esc** to close it. Right-click a placed gadget block to open that device's interface.
+
+Minecraft: Java 1.21.11 · Java 21 · Fabric Loader and Fabric API required.
+
+Some app pages are still interface prototypes; a visible menu does not imply that an internet browser, Chatly messaging service, games, or real camera hardware is connected.
