@@ -1,0 +1,15 @@
+name: ChatlyGadgets
+version: '${version}'
+main: dev.dimonix.chatlygadgets.paper.ChatlyGadgetsPaper
+api-version: '1.21.11'
+authors: [Dimonix]
+description: Chatly smart gadgets for Paper servers.
+commands:
+  chatly:
+    description: Chatly Gadgets main command
+    usage: /chatly <give|help>
+    aliases: [cgadgets]
+permissions:
+  chatly.admin:
+    description: Give and manage Chatly gadgets
+    default: op
