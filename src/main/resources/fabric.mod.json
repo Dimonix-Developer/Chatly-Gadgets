@@ -18,6 +18,9 @@
     ],
     "modmenu": [
       "dev.dimonix.chatlygadgets.ChatlyModMenu"
+    ],
+    "client": [
+      "dev.dimonix.chatlygadgets.ChatlyGadgetsClient"
     ]
   },
   "depends": {
