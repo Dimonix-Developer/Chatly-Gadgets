@@ -24,7 +24,8 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.persistence.PersistentDataContainer;
 import org.bukkit.persistence.PersistentDataType;
-import org.bukkit.plugin.java.JavaPlugin;\nimport org.bukkit.plugin.messaging.PluginMessageListener;
+import org.bukkit.plugin.java.JavaPlugin;
+import org.bukkit.plugin.messaging.PluginMessageListener;
 import org.bukkit.util.Vector;
 
 import java.util.ArrayList;
@@ -34,7 +35,9 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.UUID;
 
-public final class ChatlyGadgetsPaper extends JavaPlugin implements Listener, TabExecutor, PluginMessageListener {\n    private static final String BRIDGE_CHANNEL = "chatly_gadgets:bridge";\n    private final java.util.Set<UUID> fabricClients = new java.util.HashSet<>();
+public final class ChatlyGadgetsPaper extends JavaPlugin implements Listener, TabExecutor, PluginMessageListener {
+    private static final String BRIDGE_CHANNEL = "chatly_gadgets:bridge";
+    private final java.util.Set<UUID> fabricClients = new java.util.HashSet<>();
     private NamespacedKey gadgetKey;
     private NamespacedKey placedKey;
     private NamespacedKey channelKey;
@@ -56,7 +59,9 @@ public final class ChatlyGadgetsPaper extends JavaPlugin implements Listener, Ta
         placedKey = new NamespacedKey(this, "placed_gadget");
         channelKey = new NamespacedKey(this, "tv_channel");
         lampKey = new NamespacedKey(this, "lamp_on");
-        getServer().getPluginManager().registerEvents(this, this);\n        getServer().getMessenger().registerIncomingPluginChannel(this, BRIDGE_CHANNEL, this);\n        getServer().getMessenger().registerOutgoingPluginChannel(this, BRIDGE_CHANNEL);
+        getServer().getPluginManager().registerEvents(this, this);
+        getServer().getMessenger().registerIncomingPluginChannel(this, BRIDGE_CHANNEL, this);
+        getServer().getMessenger().registerOutgoingPluginChannel(this, BRIDGE_CHANNEL);
         if (getCommand("chatly") != null) {
             getCommand("chatly").setExecutor(this);
             getCommand("chatly").setTabCompleter(this);
@@ -66,7 +71,10 @@ public final class ChatlyGadgetsPaper extends JavaPlugin implements Listener, Ta
 
     @Override
     public void onDisable() {
-        openDevices.clear();\n        fabricClients.clear();\n        getServer().getMessenger().unregisterIncomingPluginChannel(this, BRIDGE_CHANNEL);\n        getServer().getMessenger().unregisterOutgoingPluginChannel(this, BRIDGE_CHANNEL);
+        openDevices.clear();
+        fabricClients.clear();
+        getServer().getMessenger().unregisterIncomingPluginChannel(this, BRIDGE_CHANNEL);
+        getServer().getMessenger().unregisterOutgoingPluginChannel(this, BRIDGE_CHANNEL);
     }
 
     private ItemStack createGadgetItem(Gadget gadget) {
@@ -281,10 +289,24 @@ public final class ChatlyGadgetsPaper extends JavaPlugin implements Listener, Ta
 
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
-        if (args.length > 0 && args[0].equalsIgnoreCase("status")) {\n            sender.sendMessage("§b[Chatly] §fPaper bridge: §aactive");\n            sender.sendMessage("§7Fabric clients connected: §f" + fabricClients.size());\n            return true;\n        }\n        if (args.length > 0 && args[0].equalsIgnoreCase("modlist")) {\n            sender.sendMessage("§b[Chatly] §fPlayers with Fabric mod:");\n            for (UUID id : fabricClients) {\n                Player online = Bukkit.getPlayer(id);\n                if (online != null) sender.sendMessage("§7- §f" + online.getName());\n            }\n            return true;\n        }\n        if (args.length == 0 || args[0].equalsIgnoreCase("help")) {
+        if (args.length > 0 && args[0].equalsIgnoreCase("status")) {
+            sender.sendMessage("§b[Chatly] §fPaper bridge: §aactive");
+            sender.sendMessage("§7Fabric clients connected: §f" + fabricClients.size());
+            return true;
+        }
+        if (args.length > 0 && args[0].equalsIgnoreCase("modlist")) {
+            sender.sendMessage("§b[Chatly] §fPlayers with Fabric mod:");
+            for (UUID id : fabricClients) {
+                Player online = Bukkit.getPlayer(id);
+                if (online != null) sender.sendMessage("§7- §f" + online.getName());
+            }
+            return true;
+        }
+        if (args.length == 0 || args[0].equalsIgnoreCase("help")) {
             sender.sendMessage("§b§lChatly Gadgets §7— Paper Edition");
             sender.sendMessage("§f/chatly give <speaker|phone|pc|tv|camera|lamp> [игрок]");
-            sender.sendMessage("§f/chatly give all [игрок]");\n            sender.sendMessage("§f/chatly status | modlist");
+            sender.sendMessage("§f/chatly give all [игрок]");
+            sender.sendMessage("§f/chatly status | modlist");
             return true;
         }
         if (args[0].equalsIgnoreCase("give")) {
