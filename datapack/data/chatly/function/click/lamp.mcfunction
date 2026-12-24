@@ -1,0 +1,2 @@
+tellraw @s [{"text":"━━ Лампа Chatly ━━\n","color":"aqua","bold":true},{"text":"\n[ Включить / выключить ]","color":"green","click_event":{"action":"run_command","command":"/function chatly:ui/lamp/toggle"}},{"text":"\n[ Статус ]","color":"green","click_event":{"action":"run_command","command":"/function chatly:ui/lamp/status"}}]
+advancement revoke @s only chatly:click/lamp
