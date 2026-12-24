@@ -1,0 +1,2 @@
+tellraw @s [{"text":"━━ Камера Chatly ━━\n","color":"aqua","bold":true},{"text":"\n[ Статус ]","color":"green","click_event":{"action":"run_command","command":"/function chatly:ui/camera/status"}},{"text":"\n[ Переключить режим ]","color":"green","click_event":{"action":"run_command","command":"/function chatly:ui/camera/toggle"}}]
+advancement revoke @s only chatly:click/camera
