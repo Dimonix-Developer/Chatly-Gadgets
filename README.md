@@ -1,39 +1,27 @@
 # Chatly Gadgets — Minecraft Java 1.21.11
 
-## Что скачивать
+This repository contains two separate server/client implementations:
 
-| Файл | Назначение | Установка |
-|---|---|---|
-| **Fabric MOD (JAR)** | Добавляет настоящие блоки Chatly и интерфейсы гаджетов | В папку `mods` у каждого игрока и на сервер |
-| **DATAPACK (ZIP)** | Выдаёт настоящие блоки командами | В папку `datapacks` мира сервера |
-| **RESOURCEPACK (ZIP)** | Дополнительные модели предметов/гаджетов для датапак-демо | В меню «Наборы ресурсов» |
+- **Fabric mod** — original client mod and registered gadget blocks.
+- **PaperMC plugin** — server-side gadget items, placement and clickable menus, built separately from `papermc-plugin/`.
 
-## Установка на Fabric-сервер
+## PaperMC installation
 
-1. Установи один и тот же совместимый Fabric-мод Chatly Gadgets на сервер и на каждый клиент.
-2. Положи ZIP **DATAPACK** в папку мира сервера: `datapacks`.
-3. Перезагрузи мир или выполни `/reload`.
-4. Выдай себе блоки командой:
+See [PaperMC plugin instructions](papermc-plugin/README.md). Build the JAR using GitHub Actions workflow **Build Chatly Gadgets Paper plugin**. Install the resulting JAR in the Paper server's `plugins/` folder. Use `/chatly give all` to receive all six devices.
 
-```mcfunction
-/function chatly:give
-```
+The resource pack is still required for the original 3D models. Paper server owners must configure its download URL/hash in their hosting panel.
 
-5. Выбери компьютер, смартфон, телевизор, колонку, камеру или лампу в хотбаре и поставь ПКМ на подходящую поверхность. Убрать блок можно обычным способом.
+## Gadgets
 
-## Что выдаёт датапак
+- `speaker` — умная колонка
+- `phone` — смартфон
+- `pc` — компьютер
+- `tv` — телевизор
+- `camera` — камера
+- `lamp` — умная лампа
 
-- `chatly_gadgets:desktop_pc` — компьютер
-- `chatly_gadgets:smartphone` — смартфон
-- `chatly_gadgets:smart_tv` — телевизор
-- `chatly_gadgets:smart_speaker` — колонка
-- `chatly_gadgets:security_camera` — камера
-- `chatly_gadgets:smart_lamp` — лампа
+The Fabric project and existing datapack are preserved. The Paper plugin is a separate implementation and does not require Fabric on a Paper server.
 
-**Важно:** датапак не создаёт новые блоки. Он выдаёт блоки, зарегистрированные Fabric-модом. Без мода команда `/function chatly:give` не сможет выдать эти предметы. Ресурспак сам по себе также не заменяет мод.
+## Fabric
 
-## Сборка
-
-Открой вкладку **Actions** репозитория и скачай ZIP-артефакт из последнего успешного запуска workflow **Package separate Minecraft packs**. JAR мода собирается workflow **Build Chatly Gadgets**.
-
-Minecraft Java 1.21.11 · Java 21 · Fabric Loader и Fabric API.
+Original Fabric mod build and pack instructions are preserved in the existing workflow and datapack/resourcepack directories.
