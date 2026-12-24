@@ -1,0 +1,2 @@
+tellraw @s [{"text":"━━ Колонка Chatly ━━\n","color":"aqua","bold":true},{"text":"\n[ Привет ]","color":"green","click_event":{"action":"run_command","command":"/function chatly:ui/speaker/hello"}},{"text":"\n[ Как дела? ]","color":"green","click_event":{"action":"run_command","command":"/function chatly:ui/speaker/status"}},{"text":"\n[ Возможности ]","color":"green","click_event":{"action":"run_command","command":"/function chatly:ui/speaker/help"}}]
+advancement revoke @s only chatly:click/speaker
