@@ -4,6 +4,8 @@ Paper plugin for Minecraft Java 1.21.11 / Java 21. It is built separately from t
 
 ## Build
 
+The Paper build workflow compiles this module independently from the Fabric mod and publishes the JAR as a GitHub Actions artifact.
+
 Open the GitHub Actions tab and run **Build Chatly Gadgets Paper plugin**, or push a change under `papermc-plugin/`. Download the artifact `Chatly-Gadgets-Paper-1.21.11`.
 
 For a local build:
