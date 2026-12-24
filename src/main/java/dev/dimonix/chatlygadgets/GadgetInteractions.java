@@ -11,6 +11,7 @@ public final class GadgetInteractions {
 
     public static void register() {
         BlockEvents.USE_WITHOUT_ITEM.register((state, level, pos, player, hit) -> {
+            if (!ChatlyConfig.areGadgetsEnabled()) return null;
             String messageKey;
             float pitch;
 
