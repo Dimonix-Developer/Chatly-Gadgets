@@ -1,0 +1,1 @@
+tellraw @s {"text":"Колонка: Привет! Я Chatly Speaker.","color":"yellow"}
