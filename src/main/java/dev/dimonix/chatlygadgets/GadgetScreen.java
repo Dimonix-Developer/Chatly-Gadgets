@@ -8,7 +8,7 @@ import net.minecraft.network.chat.Component;
 import java.util.ArrayList;
 import java.util.List;
 
-/** In-game control panel opened by using a Chatly gadget block. */
+/** Full-screen Chatly device interface. Escape closes it through Screen's normal key handling. */
 public final class GadgetScreen extends Screen {
     private final String device;
     private String page = "home";
@@ -22,39 +22,48 @@ public final class GadgetScreen extends Screen {
     @Override
     protected void init() {
         controls.clear();
-        int left = width / 2 - 100;
-        int y = height / 2 - 48;
+        int panelWidth = Math.min(520, width - 32);
+        int left = (width - panelWidth) / 2;
+        int top = Math.max(42, height / 2 - 100);
+        int buttonWidth = Math.min(360, panelWidth - 48);
+        int x = (width - buttonWidth) / 2;
+        int y = top + 72;
 
         if (page.equals("home")) {
-            if (device.equals("Смартфон") || device.equals("Компьютер")) {
-                add("🌐  Браузер", left, y, () -> open("browser"));
-                add("💬  Сообщения", left, y + 26, () -> open("messages"));
-                add("🎮  Игры", left, y + 52, () -> open("games"));
-                add(device.equals("Компьютер") ? "🧮  Калькулятор" : "⚙  Настройки",
-                        left, y + 78, () -> open(device.equals("Компьютер") ? "calculator" : "settings"));
+            if (device.equals("Смартфон")) {
+                add("🌐  Браузер", x, y, buttonWidth, () -> open("browser"));
+                add("💬  Сообщения", x, y + 30, buttonWidth, () -> open("messages"));
+                add("📝  Заметки", x, y + 60, buttonWidth, () -> open("notes"));
+                add("🎮  Игры", x, y + 90, buttonWidth, () -> open("games"));
+                add("⚙  Настройки", x, y + 120, buttonWidth, () -> open("settings"));
+            } else if (device.equals("Компьютер")) {
+                add("🌐  Браузер", x, y, buttonWidth, () -> open("browser"));
+                add("📁  Файлы", x, y + 30, buttonWidth, () -> open("files"));
+                add("🎮  Игры", x, y + 60, buttonWidth, () -> open("games"));
+                add("🧮  Калькулятор", x, y + 90, buttonWidth, () -> open("calculator"));
             } else if (device.equals("Телевизор")) {
-                add("⏻  Включить / выключить", left, y, () -> open("power"));
-                add("◀  Предыдущий канал", left, y + 26, () -> open("previous"));
-                add("▶  Следующий канал", left, y + 52, () -> open("next"));
-                add("▦  Приложения", left, y + 78, () -> open("tvapps"));
+                add("⏻  Питание", x, y, buttonWidth, () -> open("power"));
+                add("◀  Предыдущий канал", x, y + 30, buttonWidth, () -> open("previous"));
+                add("▶  Следующий канал", x, y + 60, buttonWidth, () -> open("next"));
+                add("▦  Приложения", x, y + 90, buttonWidth, () -> open("tvapps"));
             } else if (device.equals("Колонка")) {
-                add("Задать вопрос", left, y, () -> open("assistant"));
-                add("Возможности", left, y + 26, () -> open("help"));
+                add("Задать вопрос (без микрофона)", x, y, buttonWidth, () -> open("assistant"));
+                add("Возможности", x, y + 30, buttonWidth, () -> open("help"));
             } else if (device.equals("Камера")) {
-                add("Включить / выключить", left, y, () -> open("camera"));
-                add("Состояние", left, y + 26, () -> open("status"));
+                add("Включить / выключить", x, y, buttonWidth, () -> open("camera"));
+                add("Состояние", x, y + 30, buttonWidth, () -> open("status"));
             } else {
-                add("Включить / выключить свет", left, y, () -> open("lamp"));
+                add("Включить / выключить свет", x, y, buttonWidth, () -> open("lamp"));
             }
         } else {
-            add("← Назад", left, y + 78, () -> open("home"));
+            add("← Назад", x, y + 150, buttonWidth, () -> open("home"));
         }
-        add("Закрыть", left, y + 108, this::onClose);
+        add("Закрыть  ·  Esc", x, y + 184, buttonWidth, this::onClose);
     }
 
-    private void add(String label, int x, int y, Runnable action) {
+    private void add(String label, int x, int y, int w, Runnable action) {
         Button button = Button.builder(Component.literal(label), b -> action.run())
-                .bounds(x, y, 200, 22).build();
+                .bounds(x, y, w, 24).build();
         controls.add(button);
         addRenderableWidget(button);
     }
@@ -66,20 +75,28 @@ public final class GadgetScreen extends Screen {
     }
 
     @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float delta) {
-        renderBackground(graphics, mouseX, mouseY, delta);
-        graphics.drawCenteredString(font, "Chatly " + device, width / 2, height / 2 - 78, 0x55DDF5);
-        graphics.drawCenteredString(font, pageTitle(), width / 2, height / 2 - 63, 0xFFFFFF);
+    public void render(GuiGraphics g, int mouseX, int mouseY, float delta) {
+        g.fillGradient(0, 0, width, height, 0xF20B1220, 0xF2080D18);
+        int panelWidth = Math.min(520, width - 32);
+        int left = (width - panelWidth) / 2;
+        int top = Math.max(24, height / 2 - 140);
+        g.fill(left, top, left + panelWidth, height - 24, 0xFF151F30);
+        g.fill(left, top, left + panelWidth, top + 3, 0xFF50D8E8);
+        g.drawCenteredString(font, "CHATLY  /  DEVICE MODE", width / 2, top + 18, 0xFF64E4F2);
+        g.drawCenteredString(font, device, width / 2, top + 38, 0xFFFFFFFF);
+        g.drawCenteredString(font, pageTitle(), width / 2, top + 55, 0xFFB8C7D9);
         if (!page.equals("home")) {
-            graphics.drawCenteredString(font, pageDescription(), width / 2, height / 2 + 57, 0xB8C7D9);
+            g.drawCenteredString(font, pageDescription(), width / 2, height - 48, 0xFFB8C7D9);
         }
-        super.render(graphics, mouseX, mouseY, delta);
+        super.render(g, mouseX, mouseY, delta);
     }
 
     private String pageTitle() {
         return switch (page) {
             case "browser" -> "Браузер";
             case "messages" -> "Сообщения";
+            case "notes" -> "Заметки";
+            case "files" -> "Файлы";
             case "games" -> "Игры";
             case "settings" -> "Настройки";
             case "calculator" -> "Калькулятор";
@@ -97,18 +114,20 @@ public final class GadgetScreen extends Screen {
 
     private String pageDescription() {
         return switch (page) {
-            case "browser" -> "Локальный экран браузера Chatly (демо)";
-            case "messages" -> "Раздел сообщений Chatly (демо)";
-            case "games" -> "Игровой раздел Chatly (демо)";
-            case "settings" -> "Настройки смартфона (демо)";
-            case "calculator" -> "Калькулятор будет работать в следующем обновлении";
-            case "power" -> "Переключатель питания — интерфейс подготовлен";
-            case "previous", "next" -> "Выбор канала — интерфейс подготовлен";
-            case "tvapps" -> "Приложения телевизора (демо)";
-            case "assistant" -> "Ввод вопросов без микрофона появится следующим этапом";
-            case "help" -> "Колонка поддерживает меню управления";
-            case "camera", "status" -> "Управление наблюдением (пока демонстрационный экран)";
-            case "lamp" -> "Управление светом (пока демонстрационный экран)";
+            case "browser" -> "Демонстрационный экран браузера; интернет ещё не подключён.";
+            case "messages" -> "Экран сообщений Chatly. Синхронизация пока не подключена.";
+            case "notes" -> "Заметки устройства (демо).";
+            case "files" -> "Файловый экран устройства (демо).";
+            case "games" -> "Игровой раздел устройства (демо).";
+            case "settings" -> "Настройки смартфона (демо).";
+            case "calculator" -> "Экран калькулятора (демо).";
+            case "power" -> "Переключатель питания ТВ (демо).";
+            case "previous", "next" -> "Переключение каналов (демо).";
+            case "tvapps" -> "Приложения телевизора (демо).";
+            case "assistant" -> "Голос не используется. Ввод текста будет добавлен отдельно.";
+            case "help" -> "Меню управления колонкой.";
+            case "camera", "status" -> "Экран управления камерой (демо).";
+            case "lamp" -> "Экран управления лампой (демо).";
             default -> "";
         };
     }
