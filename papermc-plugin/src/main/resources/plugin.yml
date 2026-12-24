@@ -7,7 +7,7 @@ description: Chatly smart gadgets for Paper servers.
 commands:
   chatly:
     description: Chatly Gadgets main command
-    usage: /chatly <give|help>
+    usage: /chatly <give|help|status|modlist>
     aliases: [cgadgets]
 permissions:
   chatly.admin:
