@@ -73,7 +73,7 @@ public final class ChatlyGadgetsPaper extends JavaPlugin implements Listener, Ta
         ItemStack stack = new ItemStack(Material.PAPER);
         ItemMeta meta = stack.getItemMeta();
         meta.setDisplayName(gadget.color + "Chatly • " + gadget.title);
-        meta.setCustomModelData(gadget.modelData);
+        meta.setItemModel(NamespacedKey.fromString("chatly_gadgets:" + gadget.model));
         meta.getPersistentDataContainer().set(gadgetKey, PersistentDataType.STRING, gadget.id);
         meta.setLore(List.of("§7ПКМ — разместить устройство", "§7Shift + ПКМ — открыть меню"));
         stack.setItemMeta(meta);
