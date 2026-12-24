@@ -10,9 +10,17 @@ public final class ChatlyGadgets implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        // Keep configuration and registry initialization independent from optional
+        // interaction hooks so a callback/API linkage problem cannot abort startup.
         ChatlyConfig.load();
         GadgetRegistry.register();
-        GadgetInteractions.register();
-        LOGGER.info("Chatly Gadgets initialized with interactive devices!");
+
+        try {
+            GadgetInteractions.register();
+        } catch (LinkageError | RuntimeException exception) {
+            LOGGER.error("Gadget interaction hooks could not be registered; devices remain available.", exception);
+        }
+
+        LOGGER.info("Chatly Gadgets initialized.");
     }
 }
