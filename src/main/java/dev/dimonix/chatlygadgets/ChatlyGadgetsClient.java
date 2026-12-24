@@ -2,19 +2,35 @@ package dev.dimonix.chatlygadgets;
 
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
+import net.fabricmc.fabric.api.event.player.UseItemCallback;
+import net.minecraft.client.Minecraft;
 import net.minecraft.world.InteractionResult;
 
 public final class ChatlyGadgetsClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
-        UseBlockCallback.EVENT.register((player, world, hand, hit) -> {
-            if (player == null || !world.isClientSide() || !ChatlyConfig.areGadgetsEnabled()) {
+        // Right-click in the air while holding the registered smartphone.
+        UseItemCallback.EVENT.register((player, world, hand) -> {
+            if (!world.isClientSide() || player.isSpectator()
+                    || !ChatlyConfig.areGadgetsEnabled()
+                    || !player.getItemInHand(hand).is(GadgetRegistry.SMARTPHONE.asItem())) {
                 return InteractionResult.PASS;
             }
 
-            // The smartphone can be opened while held by right-clicking any block.
+            Minecraft.getInstance().setScreen(new GadgetScreen("Смартфон"));
+            return InteractionResult.SUCCESS;
+        });
+
+        // Right-clicking a block with the phone also opens it. Gadget blocks
+        // open their own device screens when clicked with an empty or any hand.
+        UseBlockCallback.EVENT.register((player, world, hand, hit) -> {
+            if (player == null || !world.isClientSide() || player.isSpectator()
+                    || !ChatlyConfig.areGadgetsEnabled()) {
+                return InteractionResult.PASS;
+            }
+
             if (player.getItemInHand(hand).is(GadgetRegistry.SMARTPHONE.asItem())) {
-                net.minecraft.client.Minecraft.getInstance().setScreen(new GadgetScreen("Смартфон"));
+                Minecraft.getInstance().setScreen(new GadgetScreen("Смартфон"));
                 return InteractionResult.SUCCESS;
             }
 
@@ -28,7 +44,7 @@ public final class ChatlyGadgetsClient implements ClientModInitializer {
             else if (state.is(GadgetRegistry.SMART_LAMP)) device = "Лампа";
 
             if (device == null) return InteractionResult.PASS;
-            net.minecraft.client.Minecraft.getInstance().setScreen(new GadgetScreen(device));
+            Minecraft.getInstance().setScreen(new GadgetScreen(device));
             return InteractionResult.SUCCESS;
         });
     }
