@@ -1,27 +1,46 @@
-name: Build downloadable Minecraft packs
+name: Package separate Minecraft packs
 
 on:
   push:
+    branches: [ main, master ]
     paths:
       - "datapack/**"
       - "resourcepack/**"
       - ".github/workflows/package-packs.yml"
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
-  package:
+  datapack:
+    name: Package Data Pack only
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Create separate ZIP files
+      - name: Create Data Pack ZIP
         run: |
-          cd datapack && zip -qr ../Chatly-Gadgets-Datapack-1.21.11.zip . && cd ..
-          cd resourcepack && zip -qr ../Chatly-Gadgets-Resourcepack-1.21.11.zip . && cd ..
+          cd datapack
+          zip -qr ../Chatly-Gadgets-Datapack-1.21.11.zip .
       - uses: actions/upload-artifact@v4
         with:
-          name: Chatly-Gadgets-Packs-1.21.11
-          path: |
-            Chatly-Gadgets-Datapack-1.21.11.zip
-            Chatly-Gadgets-Resourcepack-1.21.11.zip
+          name: Chatly-Gadgets-DATAPACK-1.21.11
+          path: Chatly-Gadgets-Datapack-1.21.11.zip
+          if-no-files-found: error
+          retention-days: 90
+
+  resourcepack:
+    name: Package Resource Pack only
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create Resource Pack ZIP
+        run: |
+          cd resourcepack
+          zip -qr ../Chatly-Gadgets-Resourcepack-1.21.11.zip .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Chatly-Gadgets-RESOURCEPACK-1.21.11
+          path: Chatly-Gadgets-Resourcepack-1.21.11.zip
           if-no-files-found: error
           retention-days: 90
