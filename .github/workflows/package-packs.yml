@@ -18,14 +18,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Create Data Pack ZIP
-        run: |
-          cd datapack
-          zip -qr ../Chatly-Gadgets-Datapack-1.21.11.zip .
       - uses: actions/upload-artifact@v4
         with:
           name: Chatly-Gadgets-DATAPACK-1.21.11
-          path: Chatly-Gadgets-Datapack-1.21.11.zip
+          path: datapack/**
           if-no-files-found: error
           retention-days: 90
 
@@ -34,13 +30,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Create Resource Pack ZIP
-        run: |
-          cd resourcepack
-          zip -qr ../Chatly-Gadgets-Resourcepack-1.21.11.zip .
       - uses: actions/upload-artifact@v4
         with:
           name: Chatly-Gadgets-RESOURCEPACK-1.21.11
-          path: Chatly-Gadgets-Resourcepack-1.21.11.zip
+          path: resourcepack/**
           if-no-files-found: error
           retention-days: 90
