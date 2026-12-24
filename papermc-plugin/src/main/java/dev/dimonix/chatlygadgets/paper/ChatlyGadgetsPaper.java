@@ -17,7 +17,7 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.inventory.InventoryClickEvent;
-import org.bukkit.event.player.PlayerInteractAtEntityEvent;
+import org.bukkit.event.player.PlayerInteractEntityEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
@@ -132,7 +132,7 @@ public final class ChatlyGadgetsPaper extends JavaPlugin implements Listener, Ta
     }
 
     @EventHandler
-    public void onDeviceClick(PlayerInteractAtEntityEvent event) {
+    public void onDeviceClick(PlayerInteractEntityEvent event) {
         if (!(event.getRightClicked() instanceof Interaction interaction)) return;
         String id = interaction.getPersistentDataContainer().get(placedKey, PersistentDataType.STRING);
         Gadget gadget = id == null ? null : GADGETS.get(id);
