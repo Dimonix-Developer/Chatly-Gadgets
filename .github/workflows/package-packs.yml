@@ -1,0 +1,27 @@
+name: Build downloadable Minecraft packs
+
+on:
+  push:
+    paths:
+      - "datapack/**"
+      - "resourcepack/**"
+      - ".github/workflows/package-packs.yml"
+  workflow_dispatch:
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create separate ZIP files
+        run: |
+          cd datapack && zip -qr ../Chatly-Gadgets-Datapack-1.21.11.zip . && cd ..
+          cd resourcepack && zip -qr ../Chatly-Gadgets-Resourcepack-1.21.11.zip . && cd ..
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Chatly-Gadgets-Packs-1.21.11
+          path: |
+            Chatly-Gadgets-Datapack-1.21.11.zip
+            Chatly-Gadgets-Resourcepack-1.21.11.zip
+          if-no-files-found: error
+          retention-days: 90
