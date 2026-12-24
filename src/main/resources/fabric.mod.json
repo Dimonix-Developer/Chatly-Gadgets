@@ -3,8 +3,10 @@
   "id": "chatly_gadgets",
   "version": "${version}",
   "name": "Chatly Gadgets",
-  "description": "Smart-home gadgets and devices for Minecraft.",
-  "authors": ["Dimonix-Developer"],
+  "description": "Smart-home gadgets and optional Chatly world generation for Minecraft.",
+  "authors": [
+    "Dimonix-Developer"
+  ],
   "contact": {
     "sources": "https://github.com/Dimonix-Developer/Chatly-Gadgets"
   },
@@ -13,6 +15,9 @@
   "entrypoints": {
     "main": [
       "dev.dimonix.chatlygadgets.ChatlyGadgets"
+    ],
+    "modmenu": [
+      "dev.dimonix.chatlygadgets.ChatlyModMenu"
     ]
   },
   "depends": {
@@ -20,5 +25,8 @@
     "minecraft": "1.21.11",
     "java": ">=21",
     "fabric-api": ">=0.141.1"
+  },
+  "suggests": {
+    "modmenu": "*"
   }
 }
