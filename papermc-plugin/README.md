@@ -27,13 +27,13 @@ The JAR is created in `papermc-plugin/build/libs/`.
 
 ## Commands
 
-- `/chatly help`
+- `/chatly help`\n- `/chatly status`\n- `/chatly modlist`
 - `/chatly give all [player]`
 - `/chatly give speaker|phone|pc|tv|camera|lamp [player]`
 
 The `chatly.admin` permission defaults to operators.
 
-## Current functionality
+## Fabric compatibility bridge\n\nThe Fabric client and Paper plugin share the `chatly_gadgets:bridge` custom payload channel. On joining, the Fabric client sends `HELLO|0.3.1`; the plugin responds with `PAPER|1.21.11|1.0.0-paper`. The client displays a connection confirmation. Use `/chatly status` and `/chatly modlist` to inspect connected clients.\n\nThis is the first compatibility layer (mod detection and version handshake), not full gadget/block-entity synchronization yet.\n\n## Current functionality
 
 - Six original Chatly gadget item types, identified with persistent item data.
 - Right-click a gadget on a block to place a persistent display and click hitbox.
