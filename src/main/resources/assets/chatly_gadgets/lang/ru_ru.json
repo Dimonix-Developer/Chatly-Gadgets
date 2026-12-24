@@ -11,5 +11,10 @@
   "chatly_gadgets.device.pc": "Компьютер запущен.",
   "chatly_gadgets.device.tv": "Телевизор включён.",
   "chatly_gadgets.device.camera": "Камера наблюдения активирована.",
-  "chatly_gadgets.device.lamp": "Умная лампа включена."
+  "chatly_gadgets.device.lamp": "Умная лампа включена.",
+  "chatly_gadgets.config.title": "Настройки Chatly Gadgets",
+  "chatly_gadgets.config.world_generation": "Генерация Chatly World",
+  "chatly_gadgets.config.gadgets": "Гаджеты",
+  "chatly_gadgets.config.enabled": "Включено",
+  "chatly_gadgets.config.disabled": "Выключено"
 }
