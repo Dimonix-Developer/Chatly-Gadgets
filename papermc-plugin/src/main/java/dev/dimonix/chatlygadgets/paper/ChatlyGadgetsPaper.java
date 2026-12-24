@@ -288,6 +288,23 @@ public final class ChatlyGadgetsPaper extends JavaPlugin implements Listener, Ta
     }
 
     @Override
+    public void onPluginMessageReceived(String channel, Player player, byte[] message) {
+        if (!BRIDGE_CHANNEL.equals(channel) || message.length > 256) return;
+        String text = new String(message, java.nio.charset.StandardCharsets.UTF_8);
+        if (!text.equals("HELLO|0.3.1")) return;
+        fabricClients.add(player.getUniqueId());
+        String response = "PAPER|1.21.11|1.0.0-paper";
+        player.sendPluginMessage(this, BRIDGE_CHANNEL, response.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        player.sendMessage("§a[Chatly] §fFabric-мод Chatly Gadgets обнаружен. Связь с Paper установлена.");
+    }
+
+    @EventHandler
+    public void onPlayerQuit(org.bukkit.event.player.PlayerQuitEvent event) {
+        fabricClients.remove(event.getPlayer().getUniqueId());
+        openDevices.remove(event.getPlayer().getUniqueId());
+    }
+
+    @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (args.length > 0 && args[0].equalsIgnoreCase("status")) {
             sender.sendMessage("§b[Chatly] §fPaper bridge: §aactive");
