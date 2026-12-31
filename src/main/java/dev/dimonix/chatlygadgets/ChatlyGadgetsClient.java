@@ -45,6 +45,7 @@ public final class ChatlyGadgetsClient implements ClientModInitializer {
                 var state = world.getBlockState(hit.getBlockPos());
                 String device = null;
                 if (state.is(GadgetRegistry.SMARTPHONE)) device = "Смартфон";
+                else if (state.is(GadgetRegistry.TABLET)) device = "Планшет";
                 else if (state.is(GadgetRegistry.DESKTOP_PC)) device = "Компьютер";
                 else if (state.is(GadgetRegistry.SMART_TV)) device = "Телевизор";
                 else if (state.is(GadgetRegistry.SMART_SPEAKER)) device = "Колонка";
