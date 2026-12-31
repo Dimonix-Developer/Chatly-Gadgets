@@ -50,6 +50,6 @@ public final class ChatlyConfigScreen extends Screen {
 
     @Override
     public void onClose() {
-        this.minecraft.gui.setScreenAndShow(this.parent);
+        this.minecraft.setScreenAndShow(this.parent);
     }
 }
