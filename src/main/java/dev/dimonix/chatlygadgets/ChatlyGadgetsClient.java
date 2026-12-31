@@ -21,7 +21,7 @@ public final class ChatlyGadgetsClient implements ClientModInitializer {
                     return InteractionResult.PASS;
                 }
 
-                Minecraft.getInstance().setScreen(new GadgetScreen(
+                Minecraft.getInstance().setScreenAndShow(new GadgetScreen(
                         player.getItemInHand(hand).is(GadgetRegistry.TABLET.asItem()) ? "Планшет" : "Смартфон"
                 ));
                 return InteractionResult.SUCCESS;
