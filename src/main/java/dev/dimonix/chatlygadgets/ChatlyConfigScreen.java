@@ -50,6 +50,7 @@ public final class ChatlyConfigScreen extends Screen {
 
     @Override
     public void onClose() {
+        // Return to the parent screen using the Minecraft 26.4 screen API.
         this.minecraft.setScreenAndShow(this.parent);
     }
 }
