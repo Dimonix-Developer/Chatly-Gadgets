@@ -30,9 +30,10 @@ public final class GadgetScreen extends Screen {
         int y = top + 72;
 
         if (page.equals("home")) {
-            if (device.equals("Смартфон")) {
+            if (device.equals("Смартфон") || device.equals("Планшет")) {
                 add("🌐  Браузер", x, y, buttonWidth, () -> open("browser"));
                 add("💬  Сообщения", x, y + 30, buttonWidth, () -> open("messages"));
+                if (device.equals("Планшет")) add("📚  Учёба и книги", x, y + 150, buttonWidth, () -> open("study"));
                 add("📝  Заметки", x, y + 60, buttonWidth, () -> open("notes"));
                 add("🎮  Игры", x, y + 90, buttonWidth, () -> open("games"));
                 add("⚙  Настройки", x, y + 120, buttonWidth, () -> open("settings"));
@@ -95,6 +96,7 @@ public final class GadgetScreen extends Screen {
         return switch (page) {
             case "browser" -> "Браузер";
             case "messages" -> "Сообщения";
+            case "study" -> "Учёба и книги";
             case "notes" -> "Заметки";
             case "files" -> "Файлы";
             case "games" -> "Игры";
@@ -116,6 +118,7 @@ public final class GadgetScreen extends Screen {
         return switch (page) {
             case "browser" -> "Демонстрационный экран браузера; интернет ещё не подключён.";
             case "messages" -> "Экран сообщений Chatly. Синхронизация пока не подключена.";
+            case "study" -> "Раздел планшета для книг и учебных заметок (демо).";
             case "notes" -> "Заметки устройства (демо).";
             case "files" -> "Файловый экран устройства (демо).";
             case "games" -> "Игровой раздел устройства (демо).";
