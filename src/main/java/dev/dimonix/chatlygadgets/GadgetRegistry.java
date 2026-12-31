@@ -33,7 +33,7 @@ public final class GadgetRegistry {
             .icon(() -> new ItemStack(SMART_SPEAKER))
             .title(Component.translatable("creativeTab.chatly_gadgets"))
             .displayItems((parameters, entries) -> {
-                // Keep the tab populated even when gadget interactions are disabled in config.
+                // Gadgets remain available in creative inventory regardless of interaction settings.
                 entries.accept(SMART_SPEAKER);
                 entries.accept(SMARTPHONE);
                 entries.accept(TABLET);
@@ -65,6 +65,6 @@ public final class GadgetRegistry {
 
     public static void register() {
         Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, TAB_KEY, ITEM_GROUP);
-        ChatlyGadgets.LOGGER.info("Registered Chatly Gadgets creative tab '{}' with eight items.", TAB_KEY.location());
+        ChatlyGadgets.LOGGER.info("Registered Chatly Gadgets creative tab and eight items.");
     }
 }
