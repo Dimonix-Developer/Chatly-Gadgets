@@ -21,6 +21,7 @@ public final class GadgetRegistry {
     public static final Block SMARTPHONE = registerBlock("smartphone");
     public static final Block TABLET = registerBlock("tablet");
     public static final Block DESKTOP_PC = registerBlock("desktop_pc");
+    public static final Block LAPTOP = registerBlock("laptop");
     public static final Block SMART_TV = registerBlock("smart_tv");
     public static final Block SECURITY_CAMERA = registerBlock("security_camera");
     public static final Block SMART_LAMP = registerBlock("smart_lamp");
@@ -37,6 +38,7 @@ public final class GadgetRegistry {
                 entries.accept(SMARTPHONE);
                 entries.accept(TABLET);
                 entries.accept(DESKTOP_PC);
+                entries.accept(LAPTOP);
                 entries.accept(SMART_TV);
                 entries.accept(SECURITY_CAMERA);
                 entries.accept(SMART_LAMP);
@@ -63,6 +65,6 @@ public final class GadgetRegistry {
 
     public static void register() {
         Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, TAB_KEY, ITEM_GROUP);
-        ChatlyGadgets.LOGGER.info("Registered Chatly Gadgets creative tab and seven gadget blocks.");
+        ChatlyGadgets.LOGGER.info("Registered Chatly Gadgets creative tab and eight gadget blocks.");
     }
 }
