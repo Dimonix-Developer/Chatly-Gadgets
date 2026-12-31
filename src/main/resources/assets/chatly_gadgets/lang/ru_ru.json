@@ -18,5 +18,7 @@
   "chatly_gadgets.config.world_generation": "Генерация Chatly World",
   "chatly_gadgets.config.gadgets": "Гаджеты",
   "chatly_gadgets.config.enabled": "Включено",
-  "chatly_gadgets.config.disabled": "Выключено"
+  "chatly_gadgets.config.disabled": "Выключено",
+  "block.chatly_gadgets.laptop": "Ноутбук",
+  "chatly_gadgets.device.laptop": "Ноутбук запущен."
 }
