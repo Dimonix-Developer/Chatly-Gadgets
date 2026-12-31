@@ -12,5 +12,7 @@
   "chatly_gadgets.device.pc": "Computer is booted.",
   "chatly_gadgets.device.tv": "TV is on.",
   "chatly_gadgets.device.camera": "Security camera is active.",
-  "chatly_gadgets.device.lamp": "Smart lamp is on."
+  "chatly_gadgets.device.lamp": "Smart lamp is on.",
+  "block.chatly_gadgets.laptop": "Laptop",
+  "chatly_gadgets.device.laptop": "Laptop is booted."
 }
