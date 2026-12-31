@@ -1,4 +1,4 @@
-# Chatly Gadgets — Minecraft Java 1.21.11
+# Chatly Gadgets — Minecraft Java 1.21.11 — Chatly Gadgets 2.0
 
 This repository contains two separate server/client implementations:
 
@@ -16,8 +16,9 @@ The resource pack is still required for the original 3D models. Paper server own
 
 - `speaker` — умная колонка
 - `phone` — смартфон
+- `tablet` — планшет (добавлен в Fabric 2.0)
 - `pc` — компьютер
-- `tv` — телевизор
+- `tv` — умный телевизор
 - `camera` — камера
 - `lamp` — умная лампа
 
@@ -26,3 +27,10 @@ Use `/chatly status` to check the bridge and `/chatly modlist` to list connected
 ## Fabric
 
 Original Fabric mod build and pack instructions are preserved in the existing workflow and datapack/resourcepack directories.
+
+
+## Chatly Gadgets 2.0 — Fabric
+
+Версия 2.0 добавляет планшет как отдельный блок и предмет, экран планшета с разделом «Учёба и книги», а также открытие его интерфейса при взаимодействии. Телефон, компьютер, колонка и телевизор сохраняют отдельные интерфейсы.
+
+**Подключение собственной ИИ-модели колонки пока не включено в этот релиз.** Экран ассистента сейчас демонстрационный. Для реального подключения потребуется совместимый API endpoint и формат авторизации; секретные ключи нельзя помещать в исходный код или GitHub. После выбора endpoint будет добавлен безопасный конфиг для локального клиента.
