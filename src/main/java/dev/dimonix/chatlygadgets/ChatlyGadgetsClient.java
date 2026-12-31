@@ -36,7 +36,7 @@ public final class ChatlyGadgetsClient implements ClientModInitializer {
 
                 if (player.getItemInHand(hand).is(GadgetRegistry.SMARTPHONE.asItem())
                         || player.getItemInHand(hand).is(GadgetRegistry.TABLET.asItem())) {
-                    Minecraft.getInstance().setScreen(new GadgetScreen(
+                    Minecraft.getInstance().setScreenAndShow(new GadgetScreen(
                             player.getItemInHand(hand).is(GadgetRegistry.TABLET.asItem()) ? "Планшет" : "Смартфон"
                     ));
                     return InteractionResult.SUCCESS;
@@ -54,7 +54,7 @@ public final class ChatlyGadgetsClient implements ClientModInitializer {
                 else if (state.is(GadgetRegistry.SMART_LAMP)) device = "Лампа";
 
                 if (device == null) return InteractionResult.PASS;
-                Minecraft.getInstance().setScreen(new GadgetScreen(device));
+                Minecraft.getInstance().setScreenAndShow(new GadgetScreen(device));
                 return InteractionResult.SUCCESS;
             });
         } catch (LinkageError | RuntimeException exception) {
