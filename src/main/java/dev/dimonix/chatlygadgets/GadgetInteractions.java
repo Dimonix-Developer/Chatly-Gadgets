@@ -21,6 +21,9 @@ public final class GadgetInteractions {
             } else if (state.is(GadgetRegistry.SMARTPHONE)) {
                 messageKey = "chatly_gadgets.device.phone";
                 pitch = 1.35F;
+            } else if (state.is(GadgetRegistry.TABLET)) {
+                messageKey = "chatly_gadgets.device.tablet";
+                pitch = 1.25F;
             } else if (state.is(GadgetRegistry.DESKTOP_PC)) {
                 messageKey = "chatly_gadgets.device.pc";
                 pitch = 0.95F;
