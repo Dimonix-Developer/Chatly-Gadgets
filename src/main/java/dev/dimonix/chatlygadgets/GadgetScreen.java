@@ -37,7 +37,7 @@ public final class GadgetScreen extends Screen {
                 add("📝  Заметки", x, y + 60, buttonWidth, () -> open("notes"));
                 add("🎮  Игры", x, y + 90, buttonWidth, () -> open("games"));
                 add("⚙  Настройки", x, y + 120, buttonWidth, () -> open("settings"));
-            } else if (device.equals("Компьютер")) {
+            } else if (device.equals("Компьютер") || device.equals("Ноутбук")) {
                 add("🌐  Браузер", x, y, buttonWidth, () -> open("browser"));
                 add("📁  Файлы", x, y + 30, buttonWidth, () -> open("files"));
                 add("🎮  Игры", x, y + 60, buttonWidth, () -> open("games"));
