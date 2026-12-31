@@ -1,6 +1,6 @@
 package dev.dimonix.chatlygadgets;
 
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
@@ -76,20 +76,13 @@ public final class GadgetScreen extends Screen {
     }
 
     @Override
-    public void render(GuiGraphics g, int mouseX, int mouseY, float delta) {
-        g.fillGradient(0, 0, width, height, 0xF20B1220, 0xF2080D18);
-        int panelWidth = Math.min(520, width - 32);
-        int left = (width - panelWidth) / 2;
-        int top = Math.max(24, height / 2 - 140);
-        g.fill(left, top, left + panelWidth, height - 24, 0xFF151F30);
-        g.fill(left, top, left + panelWidth, top + 3, 0xFF50D8E8);
-        g.drawCenteredString(font, "CHATLY  /  DEVICE MODE", width / 2, top + 18, 0xFF64E4F2);
-        g.drawCenteredString(font, device, width / 2, top + 38, 0xFFFFFFFF);
-        g.drawCenteredString(font, pageTitle(), width / 2, top + 55, 0xFFB8C7D9);
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        super.extractRenderState(graphics);
+        graphics.centeredText(font, Component.literal("CHATLY  /  DEVICE MODE"), width / 2, 18, 0xFFFFFFFF);
+        graphics.centeredText(font, Component.literal(device + " • " + pageTitle()), width / 2, 34, 0xFFFFFFFF);
         if (!page.equals("home")) {
-            g.drawCenteredString(font, pageDescription(), width / 2, height - 48, 0xFFB8C7D9);
+            graphics.centeredText(font, Component.literal(pageDescription()), width / 2, height - 32, 0xFFFFFFFF);
         }
-        super.render(g, mouseX, mouseY, delta);
     }
 
     private String pageTitle() {
