@@ -9,6 +9,7 @@
   "block.chatly_gadgets.smart_lamp": "Умная лампа",
   "chatly_gadgets.device.speaker": "Умная колонка включилась и готова к командам.",
   "chatly_gadgets.device.phone": "Смартфон включён.",
+  "chatly_gadgets.device.tablet": "Планшет включён.",
   "chatly_gadgets.device.pc": "Компьютер запущен.",
   "chatly_gadgets.device.tv": "Телевизор включён.",
   "chatly_gadgets.device.camera": "Камера наблюдения активирована.",
