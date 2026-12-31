@@ -16,11 +16,14 @@ public final class ChatlyGadgetsClient implements ClientModInitializer {
             UseItemCallback.EVENT.register((player, world, hand) -> {
                 if (!world.isClientSide() || player.isSpectator()
                         || !ChatlyConfig.areGadgetsEnabled()
-                        || !player.getItemInHand(hand).is(GadgetRegistry.SMARTPHONE.asItem())) {
+                        || (!player.getItemInHand(hand).is(GadgetRegistry.SMARTPHONE.asItem())
+                        && !player.getItemInHand(hand).is(GadgetRegistry.TABLET.asItem()))) {
                     return InteractionResult.PASS;
                 }
 
-                Minecraft.getInstance().setScreen(new GadgetScreen("Смартфон"));
+                Minecraft.getInstance().setScreen(new GadgetScreen(
+                        player.getItemInHand(hand).is(GadgetRegistry.TABLET.asItem()) ? "Планшет" : "Смартфон"
+                ));
                 return InteractionResult.SUCCESS;
             });
 
@@ -31,8 +34,11 @@ public final class ChatlyGadgetsClient implements ClientModInitializer {
                     return InteractionResult.PASS;
                 }
 
-                if (player.getItemInHand(hand).is(GadgetRegistry.SMARTPHONE.asItem())) {
-                    Minecraft.getInstance().setScreen(new GadgetScreen("Смартфон"));
+                if (player.getItemInHand(hand).is(GadgetRegistry.SMARTPHONE.asItem())
+                        || player.getItemInHand(hand).is(GadgetRegistry.TABLET.asItem())) {
+                    Minecraft.getInstance().setScreen(new GadgetScreen(
+                            player.getItemInHand(hand).is(GadgetRegistry.TABLET.asItem()) ? "Планшет" : "Смартфон"
+                    ));
                     return InteractionResult.SUCCESS;
                 }
 
