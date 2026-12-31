@@ -31,9 +31,9 @@ public final class GadgetRegistry {
 
     private static final CreativeModeTab ITEM_GROUP = FabricCreativeModeTab.builder()
             .icon(() -> new ItemStack(SMART_SPEAKER))
-            .title(Component.translatable("itemGroup.chatly_gadgets"))
+            .title(Component.translatable("creativeTab.chatly_gadgets"))
             .displayItems((parameters, entries) -> {
-                if (!ChatlyConfig.areGadgetsEnabled()) return;
+                // Keep the tab populated even when gadget interactions are disabled in config.
                 entries.accept(SMART_SPEAKER);
                 entries.accept(SMARTPHONE);
                 entries.accept(TABLET);
@@ -65,6 +65,6 @@ public final class GadgetRegistry {
 
     public static void register() {
         Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, TAB_KEY, ITEM_GROUP);
-        ChatlyGadgets.LOGGER.info("Registered Chatly Gadgets creative tab and eight gadget blocks.");
+        ChatlyGadgets.LOGGER.info("Registered Chatly Gadgets creative tab '{}' with eight items.", TAB_KEY.location());
     }
 }
