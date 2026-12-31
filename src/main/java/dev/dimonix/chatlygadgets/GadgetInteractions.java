@@ -24,7 +24,7 @@ public final class GadgetInteractions {
             } else if (state.is(GadgetRegistry.TABLET)) {
                 messageKey = "chatly_gadgets.device.tablet";
                 pitch = 1.25F;
-            } else if (state.is(GadgetRegistry.DESKTOP_PC)) {
+            } else if (state.is(GadgetRegistry.DESKTOP_PC) || state.is(GadgetRegistry.LAPTOP)) {
                 messageKey = "chatly_gadgets.device.pc";
                 pitch = 0.95F;
             } else if (state.is(GadgetRegistry.SMART_TV)) {
