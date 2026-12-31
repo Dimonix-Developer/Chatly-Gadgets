@@ -1,6 +1,6 @@
 package dev.dimonix.chatlygadgets;
 
-import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
+import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -29,7 +29,7 @@ public final class GadgetRegistry {
     private static final ResourceKey<CreativeModeTab> TAB_KEY = ResourceKey.create(
             BuiltInRegistries.CREATIVE_MODE_TAB.key(), id("gadgets"));
 
-    private static final CreativeModeTab ITEM_GROUP = FabricItemGroup.builder()
+    private static final CreativeModeTab ITEM_GROUP = FabricCreativeModeTab.builder()
             .icon(() -> new ItemStack(SMART_SPEAKER))
             .title(Component.translatable("itemGroup.chatly_gadgets"))
             .displayItems((parameters, entries) -> {
