@@ -47,6 +47,7 @@ public final class ChatlyGadgetsClient implements ClientModInitializer {
                 if (state.is(GadgetRegistry.SMARTPHONE)) device = "Смартфон";
                 else if (state.is(GadgetRegistry.TABLET)) device = "Планшет";
                 else if (state.is(GadgetRegistry.DESKTOP_PC)) device = "Компьютер";
+                else if (state.is(GadgetRegistry.LAPTOP)) device = "Ноутбук";
                 else if (state.is(GadgetRegistry.SMART_TV)) device = "Телевизор";
                 else if (state.is(GadgetRegistry.SMART_SPEAKER)) device = "Колонка";
                 else if (state.is(GadgetRegistry.SECURITY_CAMERA)) device = "Камера";
