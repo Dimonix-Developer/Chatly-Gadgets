@@ -47,6 +47,7 @@ public final class ChatlyGadgetsPaper extends JavaPlugin implements Listener, Ta
     private static final Map<String, Gadget> GADGETS = Map.of(
         "speaker", new Gadget("speaker", "Умная колонка", "smart_speaker", 1, "§b"),
         "phone", new Gadget("phone", "Смартфон", "smartphone", 2, "§a"),
+        "tablet", new Gadget("tablet", "Планшет", "smartphone", 7, "§b"),
         "pc", new Gadget("pc", "Компьютер", "desktop_pc", 3, "§f"),
         "tv", new Gadget("tv", "Телевизор", "smart_tv", 4, "§6"),
         "camera", new Gadget("camera", "Камера", "security_camera", 5, "§d"),
@@ -83,7 +84,9 @@ public final class ChatlyGadgetsPaper extends JavaPlugin implements Listener, Ta
         meta.setDisplayName(gadget.color + "Chatly • " + gadget.title);
         meta.setItemModel(NamespacedKey.fromString("chatly_gadgets:" + gadget.model));
         meta.getPersistentDataContainer().set(gadgetKey, PersistentDataType.STRING, gadget.id);
-        meta.setLore(List.of("§7ПКМ — разместить устройство", "§7Shift + ПКМ — открыть меню"));
+        meta.setLore(gadget.id.equals("phone") || gadget.id.equals("tablet")
+            ? List.of("§7ПКМ — открыть устройство", "§7Не размещается как блок")
+            : List.of("§7ПКМ — разместить устройство", "§7ПКМ по устройству — открыть меню"));
         stack.setItemMeta(meta);
         return stack;
     }
@@ -102,6 +105,12 @@ public final class ChatlyGadgetsPaper extends JavaPlugin implements Listener, Ta
         event.setCancelled(true);
         Player player = event.getPlayer();
 
+        // Phones and tablets are handheld interfaces, never placeable world objects.
+        if (gadget.id.equals("phone") || gadget.id.equals("tablet")) {
+            openGadgetMenu(player, gadget, null);
+            return;
+        }
+
         if (player.isSneaking() || event.getClickedBlock() == null) {
             openGadgetMenu(player, gadget, null);
             return;
@@ -109,7 +118,8 @@ public final class ChatlyGadgetsPaper extends JavaPlugin implements Listener, Ta
 
         Location location = event.getClickedBlock().getLocation();
         if (event.getBlockFace() != null) location.add(event.getBlockFace().getDirection());
-        location.add(0.5, 0.05, 0.5);
+        // Keep the model's bottom flush with the support block (no floating gap).
+        location.add(0.5, 0.0, 0.5);
         placeGadget(player, gadget, location);
 
         ItemStack held = event.getItem();
@@ -123,7 +133,12 @@ public final class ChatlyGadgetsPaper extends JavaPlugin implements Listener, Ta
         if (world == null) return;
         ItemDisplay display = world.spawn(location, ItemDisplay.class, entity -> {
             entity.setItemStack(createGadgetItem(gadget));
-            entity.setRotation(player.getLocation().getYaw(), 0);
+            // Turn the visible front toward the player who placed the gadget.
+            float facingPlayerYaw = (float) Math.toDegrees(Math.atan2(
+                player.getLocation().getX() - location.getX(),
+                player.getLocation().getZ() - location.getZ()
+            ));
+            entity.setRotation(facingPlayerYaw, 0);
             entity.setPersistent(true);
             entity.setInvulnerable(true);
             entity.getPersistentDataContainer().set(placedKey, PersistentDataType.STRING, gadget.id);
@@ -165,7 +180,7 @@ public final class ChatlyGadgetsPaper extends JavaPlugin implements Listener, Ta
         String title = "§8Chatly • " + gadget.title;
         Inventory inventory = Bukkit.createInventory(null, 27, title);
         switch (gadget.id) {
-            case "phone" -> {
+            case "phone", "tablet" -> {
                 button(inventory, 10, Material.WRITABLE_BOOK, "§aСообщения", "Открой чат сервера в обычном чате Minecraft.");
                 button(inventory, 12, Material.BOOK, "§eЗаметки", "Заметки Chatly: функция подготовлена для следующего обновления.");
                 button(inventory, 14, Material.COMPARATOR, "§bНастройки", "Настройки смартфона Chatly.");
@@ -321,7 +336,7 @@ public final class ChatlyGadgetsPaper extends JavaPlugin implements Listener, Ta
         }
         if (args.length == 0 || args[0].equalsIgnoreCase("help")) {
             sender.sendMessage("§b§lChatly Gadgets §7— Paper Edition");
-            sender.sendMessage("§f/chatly give <speaker|phone|pc|tv|camera|lamp> [игрок]");
+            sender.sendMessage("§f/chatly give <speaker|phone|tablet|pc|tv|camera|lamp> [игрок]");
             sender.sendMessage("§f/chatly give all [игрок]");
             sender.sendMessage("§f/chatly status | modlist");
             return true;
@@ -338,7 +353,7 @@ public final class ChatlyGadgetsPaper extends JavaPlugin implements Listener, Ta
                 return true;
             }
             if (args.length < 2) {
-                sender.sendMessage("§cУкажи гаджет. Доступно: speaker, phone, pc, tv, camera, lamp, all.");
+                sender.sendMessage("§cУкажи гаджет. Доступно: speaker, phone, tablet, pc, tv, camera, lamp, all.");
                 return true;
             }
             if (args[1].equalsIgnoreCase("all")) {
