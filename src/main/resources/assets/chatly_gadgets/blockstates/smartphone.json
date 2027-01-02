@@ -1,7 +1,19 @@
 {
   "variants": {
-    "": {
+    "facing=north": {
       "model": "chatly_gadgets:block/smartphone"
+    },
+    "facing=east": {
+      "model": "chatly_gadgets:block/smartphone",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "chatly_gadgets:block/smartphone",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "chatly_gadgets:block/smartphone",
+      "y": 270
     }
   }
 }
