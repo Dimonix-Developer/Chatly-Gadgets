@@ -7,7 +7,6 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -47,15 +46,17 @@ public final class GadgetRegistry {
 
     private static Block registerBlock(String name) {
         ResourceKey<Block> blockKey = ResourceKey.create(Registries.BLOCK, id(name));
-        Block block = new Block(BlockBehaviour.Properties.of().strength(2.0f).setId(blockKey));
+        Block block = new GadgetBlock(BlockBehaviour.Properties.of().strength(2.0f).setId(blockKey));
         Registry.register(BuiltInRegistries.BLOCK, blockKey, block);
 
         ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, id(name));
-        BlockItem blockItem = new BlockItem(
-                block,
-                new Item.Properties().setId(itemKey).useBlockDescriptionPrefix()
-        );
-        Registry.register(BuiltInRegistries.ITEM, itemKey, blockItem);
+        if (name.equals("smartphone") || name.equals("tablet")) {
+            // Handheld devices are usable items, not placeable blocks.
+            Registry.register(BuiltInRegistries.ITEM, itemKey, new Item(new Item.Properties().setId(itemKey)));
+        } else {
+            Registry.register(BuiltInRegistries.ITEM, itemKey, new net.minecraft.world.item.BlockItem(
+                    block, new Item.Properties().setId(itemKey).useBlockDescriptionPrefix()));
+        }
         return block;
     }
 
